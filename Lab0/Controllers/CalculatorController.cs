@@ -1,3 +1,4 @@
+using Lab0.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Lab0.Controllers;
@@ -9,30 +10,14 @@ public class CalculatorController : Controller
     {
         return View();
     }
-    public IActionResult Result(double? a, double? b, [FromQuery(Name = "op")] string op)
+    public IActionResult Result(CalculatorModel model)
     {
-        string result = "";
+        if (!model.isValid())
+        {
+            return View("Error","Nie można obliczyć");
+        }
 
-        if (a is null || b is null)
-        {
-            return View("Calculator", "Brak parametru a lub b!");
-        }
-        switch (op)
-        {
-            case "add": result = $"{a} + {b} = {a + b}";
-                break;
-            case "sub": result = $"{a} - {b} = {a - b}";
-                break;
-            case "mul": result = $"{a} * {b} = {a * b}";
-                break;
-            case "div": result = $"{a} / {b} = {a / b}";
-                break;
-            default:
-                result = $"Nieznany operator !";
-                break;
-            
-        }
-        ViewBag.Result = result;
+        ViewBag.Result = model.Result();
         return View();
     }
 }
