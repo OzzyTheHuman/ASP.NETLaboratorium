@@ -1,0 +1,17 @@
+@model List<Travel>
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>Lista wycieczek</h2>
+<a class="btn btn-outline-primary" asp-controller="Travel" asp-action="Create">Dodaj wycieczkę</a>
+<h3>Lista </h3>
+<ul>
+    @{
+        foreach (var obj in Model)
+        {
+            <li>@obj.Participants</li>
+        }
+    }
+</ul>

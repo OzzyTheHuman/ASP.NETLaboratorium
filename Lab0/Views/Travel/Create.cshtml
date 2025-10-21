@@ -1,0 +1,55 @@
+@model Travel 
+@* nazwa modelu taka sama jak nazwa w Models *@
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>Dodaj podróż</h2>
+<form asp-action="Create" method="post"> 
+    <div class="mb-3">
+        <label class="form-label" asp-for="Name">Tytuł wycieczki</label>
+        <input class="form-control" asp-for="Name"/>
+        <span class="text-bg-danger" asp-validation-for="Name"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="StartDate">Data rozpoczęcia</label>
+        <input class="form-control" asp-for="StartDate"/>
+        <span class="text-bg-danger" asp-validation-for="StartDate"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="EndDate">Data zakończenia</label>
+        <input class="form-control" asp-for="EndDate"/>
+        <span class="text-bg-danger" asp-validation-for="EndDate"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="StartPlace">Miejsce rozpoczęcia</label>
+        <input class="form-control" asp-for="StartPlace"/>
+        <span class="text-bg-danger" asp-validation-for="StartPlace"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="EndPlace">Miejsce zakończenia</label>
+        <input class="form-control" asp-for="EndPlace"/>
+        <span class="text-bg-danger" asp-validation-for="EndPlace"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="Participants">Uczestnicy wycieczki</label>
+        <input class="form-control" asp-for="Participants"/>
+        <span class="text-bg-danger" asp-validation-for="Participants"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="TourGuide">Przewodnik wycieczki</label>
+        <input class="form-control" asp-for="TourGuide"/>
+        <span class="text-bg-danger" asp-validation-for="TourGuide"></span>
+    </div>
+    
+    <div class="mb-3">
+        <button type="submit">Zapisz</button>
+    </div>
+</form>
