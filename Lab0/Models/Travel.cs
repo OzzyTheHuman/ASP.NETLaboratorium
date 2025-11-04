@@ -10,6 +10,7 @@ public class Travel
     
     [Required]
     [StringLength(maximumLength: 200, MinimumLength = 3)]
+    [Display(Name = "Tytuł wycieczki")]
     public string? Name { get; set; }
     [Required]
     [DataType(DataType.Date)]

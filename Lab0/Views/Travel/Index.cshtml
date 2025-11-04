@@ -7,11 +7,35 @@
 <h2>Lista wycieczek</h2>
 <a class="btn btn-outline-primary" asp-controller="Travel" asp-action="Create">Dodaj wycieczkę</a>
 <h3>Lista </h3>
-<ul>
-    @{
-        foreach (var obj in Model)
-        {
-            <li>@obj.Participants</li>
+@if (Model.Count > 0)
+{
+    <table class="table">
+        <thead> 
+        <th>@Html.DisplayNameFor(model =>model[0].Name)</th>
+        <th>@Html.DisplayNameFor(model =>model[0].StartDate)</th>
+        <th>Akcje</th>
+        @* jak są 3 th to trzeba też mieć 3 td *@
+        </thead>
+        <tbody>
+        @{
+            foreach (var obj in Model)
+            {
+                <tr>
+                    <td>@obj.Name</td>
+                    <td>@obj.StartDate</td>
+                    <td>
+                        @* asp action jest to samo co nazwa w kontrolerze, bez tego nie zadziała *@
+                        <a class="btn btn-info" asp-action="Details" asp-route-id="@obj.Id">Szczegóły</a>
+                        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@obj.Id">Edycja</a>
+                        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@obj.Id">Usuń</a>
+                    </td>
+                </tr>
+            }
         }
-    }
-</ul>
+        </tbody>
+    </table>
+}
+else
+{
+    <h3 class="text-danger">Brak kontaków</h3>
+}

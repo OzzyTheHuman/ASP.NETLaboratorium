@@ -8,13 +8,13 @@
 <h2>Dodaj podróż</h2>
 <form asp-action="Create" method="post"> 
     <div class="mb-3">
-        <label class="form-label" asp-for="Name">Tytuł wycieczki</label>
+        <label class="form-label" asp-for="Name"></label>
         <input class="form-control" asp-for="Name"/>
         <span class="text-bg-danger" asp-validation-for="Name"></span>
     </div>
     
     <div class="mb-3">
-        <label class="form-label" asp-for="StartDate">Data rozpoczęcia</label>
+        <label class="form-label" asp-for="StartDate"></label>
         <input class="form-control" asp-for="StartDate"/>
         <span class="text-bg-danger" asp-validation-for="StartDate"></span>
     </div>
