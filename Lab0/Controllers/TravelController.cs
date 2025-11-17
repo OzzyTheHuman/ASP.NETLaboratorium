@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Lab0.Controllers;
 
-public class TravelController : Controller
+public class TravelController(ITravelService service) : Controller
 {
     //tworzymy słownik, on pokaże nam liste utworzonych obiektów
     private static Dictionary<int, Travel> _travels = new Dictionary<int, Travel>()
@@ -16,7 +16,7 @@ public class TravelController : Controller
 private static int _i = 2;
     public IActionResult Index()
     {
-        return View(_travels.Values.ToList());//jak jest na żółto to nie ma tego widoku (create new index with layout)
+        return View();//jak jest na żółto to nie ma tego widoku (create new index with layout)
     }
 
     [HttpGet] // wyświetlenie formularza
@@ -34,9 +34,7 @@ private static int _i = 2;
             
         }
         // zapisanie obiektu
-        model.Id = ++_i;
-        _travels.Add(_i, model);
-        
+        service.AddTravel(model);
         return RedirectToAction("Index"); // jeżeli są poprawne przejdź do listy obiektów
     }
 
@@ -44,6 +42,16 @@ private static int _i = 2;
     [HttpGet]
     public IActionResult Details(int id)
     {
+        var travel = service.GetTravelById(id);
+        if (travel is not null)
+        {
+            return View(travel);
+        }
+        else
+        {
+            return NotFound();
+        }
+        /*
         if (_travels.ContainsKey(id))
         {
             return View(_travels[id]);
@@ -52,11 +60,23 @@ private static int _i = 2;
         {
             return NotFound();
         }
+        */
     }
     
     [HttpGet]
     public IActionResult Edit(int id)
     {
+        var travel = service.GetTravelById(id);
+
+        if (travel is not null)
+        {
+            return View(travel);
+        }
+        else
+        {
+            return NotFound();
+        }
+        /*
         if (_travels.ContainsKey(id))
         {
             return View(_travels[id]);
@@ -65,6 +85,7 @@ private static int _i = 2;
         {
             return NotFound();
         }
+        */
     }
 
     
@@ -76,13 +97,24 @@ private static int _i = 2;
             return View(model);
         }
         // aktualizacja obiektu
-        _travels[model.Id] = model;
+        service.UpdateTravel(model);
         return RedirectToAction("Index");
     }
 
     [HttpGet]
     public IActionResult Delete(int id)
     {
+        var travel = service.GetTravelById(id);
+
+        if (travel is not null)
+        {
+            return View(travel);
+        }
+        else
+        {
+            return NotFound();
+        }
+        /*
         if (_travels.ContainsKey(id))
         {
             return View(_travels[id]);
@@ -91,13 +123,19 @@ private static int _i = 2;
         {
             return NotFound();
         }
+        */
     }
     
     [HttpPost]
     public IActionResult DeleteConfirm(int id)
     {
-        //tutaj nie sprawdzamy czy istnieje obiekt
+        service.DeleteTravel(id);
+        return RedirectToAction("Index");
+        /*
+         /tutaj nie sprawdzamy czy istnieje obiekt
         _travels.Remove(id);
         return RedirectToAction("Index");
+         */
+
     }
 }
