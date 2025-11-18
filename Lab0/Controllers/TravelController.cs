@@ -16,7 +16,7 @@ public class TravelController(ITravelService service) : Controller
 private static int _i = 2;
     public IActionResult Index()
     {
-        return View();//jak jest na żółto to nie ma tego widoku (create new index with layout)
+        return View(service.GetTravels());//jak jest na żółto to nie ma tego widoku (create new index with layout)
     }
 
     [HttpGet] // wyświetlenie formularza

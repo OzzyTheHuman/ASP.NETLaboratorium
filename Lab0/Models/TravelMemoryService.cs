@@ -1,6 +1,6 @@
 namespace Lab0.Models;
 
-public class ContactMemoryService : ITravelService
+public class TravelMemoryService : ITravelService
 {
     private Dictionary<int, Travel> _travels = new Dictionary<int, Travel>()
     {
