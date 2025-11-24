@@ -4,7 +4,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddScoped<ITravelService, TravelMemoryService>();
+//builder.Services.AddScoped<ITravelService, TravelMemoryService>();
+builder.Services.AddDbContext<AppDbContext>();
+builder.Services.AddTransient<ITravelService, TravelDbService>(); //z tąd wywalamy singletone !
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

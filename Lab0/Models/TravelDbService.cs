@@ -1,0 +1,52 @@
+namespace Lab0.Models;
+
+using Microsoft.EntityFrameworkCore;
+
+public class TravelDbService(AppDbContext context, ILogger<TravelDbService> logger) : ITravelService
+{
+    public List<Travel> GetTravels()
+    {
+        return context.Travels.ToList();
+    }
+
+    public void AddTravel(Travel travel)
+    {
+        context.Travels.Add(travel);
+        context.SaveChanges();
+    }
+
+    public bool UpdateTravel(Travel travel)
+    {
+        try
+        {
+            context.Travels.Update(travel);
+            context.SaveChanges();
+        }
+        catch (DbUpdateConcurrencyException e)
+        {
+            logger.LogError(e.Message);
+            return false;
+        }
+        
+        return true;
+    }
+
+    public bool DeleteTravelById(int id)
+    {
+        var deleted = context.Travels.Find(id);
+        if (deleted == null)
+        {
+            return false;
+        }
+
+        context.Travels.Remove(deleted);
+        context.SaveChanges();
+        return true;
+    }
+
+    public Travel? GetTravelById(int id)
+    {
+        var travel = context.Travels.Find(id);
+        return travel;
+    }
+}

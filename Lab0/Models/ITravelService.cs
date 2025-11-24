@@ -5,7 +5,7 @@ public interface ITravelService
     List<Travel> GetTravels();
     void AddTravel(Travel travel); 
     bool UpdateTravel(Travel travel);
-    bool DeleteTravel(int id);
+    bool DeleteTravelById(int id);
     
     Travel? GetTravelById(int id);
 }

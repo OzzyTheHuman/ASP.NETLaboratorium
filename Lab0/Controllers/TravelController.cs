@@ -8,8 +8,7 @@ public class TravelController(ITravelService service) : Controller
     //tworzymy słownik, on pokaże nam liste utworzonych obiektów
     private static Dictionary<int, Travel> _travels = new Dictionary<int, Travel>()
     {
-        { 1, new Travel() { Id = 1, Name = "Wiosenna podróż do Tatr", StartDate = new DateOnly(2025, 5, 1), EndDate = new DateOnly(2025, 5, 7), StartPlace = "Kraków", EndPlace = "Zakopane", Participants = "Janek, Ania", TourGuide = "Marek" } },
-        { 2, new Travel() { Id = 2, Name = "Letnia przygoda w Grecji", StartDate = new DateOnly(2025, 7, 15), EndDate = new DateOnly(2025, 7, 25), StartPlace = "Warszawa", EndPlace = "Ateny", Participants = "Katarzyna, Adam", TourGuide = "Julia" } }
+        
     };
     
 
@@ -129,7 +128,7 @@ private static int _i = 2;
     [HttpPost]
     public IActionResult DeleteConfirm(int id)
     {
-        service.DeleteTravel(id);
+        service.DeleteTravelById(id);
         return RedirectToAction("Index");
         /*
          /tutaj nie sprawdzamy czy istnieje obiekt
