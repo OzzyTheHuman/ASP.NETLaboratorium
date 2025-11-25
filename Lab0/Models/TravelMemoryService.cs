@@ -1,5 +1,5 @@
 namespace Lab0.Models;
-/*
+
 public class TravelMemoryService : ITravelService
 {
 
@@ -52,4 +52,3 @@ public class TravelMemoryService : ITravelService
         return null;
     }
 }
-*/

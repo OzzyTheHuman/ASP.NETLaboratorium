@@ -17,6 +17,39 @@ namespace Lab0.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.11");
 
+            modelBuilder.Entity("Lab0.Models.Organization", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Organization");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Address = "Kraków",
+                            Name = "Wsei"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "Polska",
+                            Name = "PKP"
+                        });
+                });
+
             modelBuilder.Entity("Lab0.Models.Travel", b =>
                 {
                     b.Property<int>("Id")
