@@ -9,22 +9,22 @@ using Lab0.Models;
 
 namespace Lab0.Controllers
 {
-    public class OrganizationController : Controller
+    public class AgencyController : Controller
     {
         private readonly AppDbContext _context;
 
-        public OrganizationController(AppDbContext context)
+        public AgencyController(AppDbContext context)
         {
             _context = context;
         }
 
-        // GET: Organization
+        // GET: Agency
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Organization.ToListAsync());
+            return View(await _context.Agencies.ToListAsync());
         }
 
-        // GET: Organization/Details/5
+        // GET: Agency/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -32,39 +32,39 @@ namespace Lab0.Controllers
                 return NotFound();
             }
 
-            var organization = await _context.Organization
+            var agency = await _context.Agencies
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (organization == null)
+            if (agency == null)
             {
                 return NotFound();
             }
 
-            return View(organization);
+            return View(agency);
         }
 
-        // GET: Organization/Create
+        // GET: Agency/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: Organization/Create
+        // POST: Agency/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Address")] Organization organization)
+        public async Task<IActionResult> Create([Bind("Id,Name,Email")] Agency agency)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(organization);
+                _context.Add(agency);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(organization);
+            return View(agency);
         }
 
-        // GET: Organization/Edit/5
+        // GET: Agency/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -72,22 +72,22 @@ namespace Lab0.Controllers
                 return NotFound();
             }
 
-            var organization = await _context.Organization.FindAsync(id);
-            if (organization == null)
+            var agency = await _context.Agencies.FindAsync(id);
+            if (agency == null)
             {
                 return NotFound();
             }
-            return View(organization);
+            return View(agency);
         }
 
-        // POST: Organization/Edit/5
+        // POST: Agency/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Address")] Organization organization)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Email")] Agency agency)
         {
-            if (id != organization.Id)
+            if (id != agency.Id)
             {
                 return NotFound();
             }
@@ -96,12 +96,12 @@ namespace Lab0.Controllers
             {
                 try
                 {
-                    _context.Update(organization);
+                    _context.Update(agency);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!OrganizationExists(organization.Id))
+                    if (!AgencyExists(agency.Id))
                     {
                         return NotFound();
                     }
@@ -112,10 +112,10 @@ namespace Lab0.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(organization);
+            return View(agency);
         }
 
-        // GET: Organization/Delete/5
+        // GET: Agency/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -123,34 +123,34 @@ namespace Lab0.Controllers
                 return NotFound();
             }
 
-            var organization = await _context.Organization
+            var agency = await _context.Agencies
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (organization == null)
+            if (agency == null)
             {
                 return NotFound();
             }
 
-            return View(organization);
+            return View(agency);
         }
 
-        // POST: Organization/Delete/5
+        // POST: Agency/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var organization = await _context.Organization.FindAsync(id);
-            if (organization != null)
+            var agency = await _context.Agencies.FindAsync(id);
+            if (agency != null)
             {
-                _context.Organization.Remove(organization);
+                _context.Agencies.Remove(agency);
             }
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool OrganizationExists(int id)
+        private bool AgencyExists(int id)
         {
-            return _context.Organization.Any(e => e.Id == id);
+            return _context.Agencies.Any(e => e.Id == id);
         }
     }
 }

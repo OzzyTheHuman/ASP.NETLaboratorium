@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace Lab0.Models;
 
@@ -8,29 +9,36 @@ public class Travel
     [HiddenInput] // tego użytkownik nie zobaczy
     public int Id { get; set; }
     
-    [Required]
+    [Required(ErrorMessage = "Proszę podać tytuł wycieczki")] // TODO: dolozyc na reszcie
     [StringLength(maximumLength: 200, MinimumLength = 3)]
     [Display(Name = "Tytuł wycieczki")]
     public string? Name { get; set; }
+    
     [Required]
     [DataType(DataType.Date)]
     public DateOnly StartDate { get; set; }
+    
     [Required]
     [DataType(DataType.Date)]
     public DateOnly EndDate { get; set; }
+    
     [Required]
     public string StartPlace { get; set; }
+    
     [Required]
     public string EndPlace { get; set; }
-    // public List<string> Participants { get; set; } // to będzie rozbudowywane o związki
     
+    [Required]
     public string Participants { get; set; }
+    
     [Required]
     public string TourGuide { get; set; }
     
-    // public Travel()
-    // {
-    //     Participants = new List<string>(); // Inicjalizacja listy uczestników
-    // }
+    [Required]
+    [Display(Name = "Biuro podróży")]  //TODO: Sprawdz czy to konieczne
+    public int AgencyId { get; set; }
+    
+    [ValidateNever]
+    public Agency Agency { get; set; }
     
 }

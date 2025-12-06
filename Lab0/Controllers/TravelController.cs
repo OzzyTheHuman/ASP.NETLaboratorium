@@ -1,43 +1,41 @@
 using Lab0.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Lab0.Controllers;
 
 public class TravelController(ITravelService service) : Controller
 {
-    //tworzymy słownik, on pokaże nam liste utworzonych obiektów
-    private static Dictionary<int, Travel> _travels = new Dictionary<int, Travel>()
-    {
-        
-    };
-    
-
-private static int _i = 2;
+    private static int _i = 2;
     public IActionResult Index()
     {
-        return View(service.GetTravels());//jak jest na żółto to nie ma tego widoku (create new index with layout)
+        return View(service.GetTravels());//jak jest na żółto, to nie ma tego widoku (create new index with layout)
     }
 
     [HttpGet] // wyświetlenie formularza
     public IActionResult Create()
     {
+        var agencies = service.GetAgencies();
+        ViewBag.AgencyId = new SelectList(agencies, "Id", "Name");
         return View();
     }
     
-    [HttpPost] // odbiór danych i zapisanie do bazy -- tutaj będzie przycisk
+    [HttpPost] // odbiór danych i zapisanie do bazy - tutaj będzie przycisk
     public IActionResult Create(Travel model) //wcześniej było (string model) ale teraz zmieniamy na faktyczny model w tym przypadku (Travel model)
     {
-        if (!ModelState.IsValid) // jeżeli są nie poprawne to wracamy do formularza
+        if (!ModelState.IsValid) // jeżeli są niepoprawne to wracamy do formularza
         {
-            return View(model);
+            var agencies = service.GetAgencies();
+            ViewBag.AgencyId = new SelectList(agencies, "Id", "Name");
             
+            return View(model);
         }
         // zapisanie obiektu
         service.AddTravel(model);
         return RedirectToAction("Index"); // jeżeli są poprawne przejdź do listy obiektów
     }
 
-    // tutaj obsługujemy exception, to z tąd trafia rządanie z url
+    // tutaj obsługujemy exception, to z tąd trafia żądanie z url
     [HttpGet]
     public IActionResult Details(int id)
     {
@@ -50,16 +48,6 @@ private static int _i = 2;
         {
             return NotFound();
         }
-        /*
-        if (_travels.ContainsKey(id))
-        {
-            return View(_travels[id]);
-        }
-        else
-        {
-            return NotFound();
-        }
-        */
     }
     
     [HttpGet]
@@ -75,16 +63,6 @@ private static int _i = 2;
         {
             return NotFound();
         }
-        /*
-        if (_travels.ContainsKey(id))
-        {
-            return View(_travels[id]);
-        }
-        else
-        {
-            return NotFound();
-        }
-        */
     }
 
     
@@ -113,16 +91,6 @@ private static int _i = 2;
         {
             return NotFound();
         }
-        /*
-        if (_travels.ContainsKey(id))
-        {
-            return View(_travels[id]);
-        }
-        else
-        {
-            return NotFound();
-        }
-        */
     }
     
     [HttpPost]
@@ -130,11 +98,5 @@ private static int _i = 2;
     {
         service.DeleteTravelById(id);
         return RedirectToAction("Index");
-        /*
-         /tutaj nie sprawdzamy czy istnieje obiekt
-        _travels.Remove(id);
-        return RedirectToAction("Index");
-         */
-
     }
 }

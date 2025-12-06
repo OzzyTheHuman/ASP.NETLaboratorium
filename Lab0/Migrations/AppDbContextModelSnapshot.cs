@@ -17,13 +17,13 @@ namespace Lab0.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.11");
 
-            modelBuilder.Entity("Lab0.Models.Organization", b =>
+            modelBuilder.Entity("Lab0.Models.Agency", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Address")
+                    b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
@@ -33,20 +33,38 @@ namespace Lab0.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Organization");
+                    b.ToTable("Agencies");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Address = "Kraków",
-                            Name = "Wsei"
+                            Email = "kontakt@trzynastiekain.pl",
+                            Name = "Trzynaście Krain"
                         },
                         new
                         {
                             Id = 2,
-                            Address = "Polska",
-                            Name = "PKP"
+                            Email = "info@wedrowcy-swiata.pl",
+                            Name = "Wędrowcy Świata"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Email = "biuro@przygoda-w-naturze.pl",
+                            Name = "Przygoda w Naturze"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Email = "kontakt@eko-szlak.pl",
+                            Name = "Eko-Szlak"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Email = "hello@podroze-marzen.pl",
+                            Name = "Podróże Marzeń"
                         });
                 });
 
@@ -54,6 +72,9 @@ namespace Lab0.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AgencyId")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateOnly>("EndDate")
@@ -85,12 +106,15 @@ namespace Lab0.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AgencyId");
+
                     b.ToTable("Travels");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
+                            AgencyId = 1,
                             EndDate = new DateOnly(2025, 5, 7),
                             EndPlace = "Zakopane",
                             Name = "Wiosenna podróż do Tatr",
@@ -102,6 +126,7 @@ namespace Lab0.Migrations
                         new
                         {
                             Id = 2,
+                            AgencyId = 1,
                             EndDate = new DateOnly(2025, 7, 25),
                             EndPlace = "Ateny",
                             Name = "Letnia przygoda w Grecji",
@@ -113,6 +138,7 @@ namespace Lab0.Migrations
                         new
                         {
                             Id = 3,
+                            AgencyId = 2,
                             EndDate = new DateOnly(2025, 12, 20),
                             EndPlace = "Edynburg",
                             Name = "Zimowy wypoczynek w Szkocji",
@@ -124,6 +150,7 @@ namespace Lab0.Migrations
                         new
                         {
                             Id = 4,
+                            AgencyId = 3,
                             EndDate = new DateOnly(2025, 10, 12),
                             EndPlace = "Rzym",
                             Name = "Jesienna eksploracja Włoch",
@@ -132,6 +159,22 @@ namespace Lab0.Migrations
                             StartPlace = "Poznań",
                             TourGuide = "Ewa"
                         });
+                });
+
+            modelBuilder.Entity("Lab0.Models.Travel", b =>
+                {
+                    b.HasOne("Lab0.Models.Agency", "Agency")
+                        .WithMany("Travels")
+                        .HasForeignKey("AgencyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Agency");
+                });
+
+            modelBuilder.Entity("Lab0.Models.Agency", b =>
+                {
+                    b.Navigation("Travels");
                 });
 #pragma warning restore 612, 618
         }

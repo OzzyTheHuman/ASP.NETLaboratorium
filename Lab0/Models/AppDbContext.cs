@@ -6,15 +6,49 @@ namespace Lab0.Models;
 public class AppDbContext : DbContext
 {
     public DbSet<Travel> Travels { get; set; }
-    public DbSet<Organization> Organizations { get; set; }
+    public DbSet<Agency> Agencies { get; set; }
     
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSqlite(@"Data Source=d:\data\Travel-gr1.db");
+        optionsBuilder.UseSqlite("Data Source=Travel-gr1.db");
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Agency>()
+            .HasData(
+                new Agency()
+                {
+                    Id = 1,
+                    Name = "Trzynaście Krain",
+                    Email = "kontakt@trzynastiekain.pl"
+                },
+                new Agency()
+                {
+                    Id = 2,
+                    Name = "Wędrowcy Świata",
+                    Email = "info@wedrowcy-swiata.pl"
+                },
+                new Agency()
+                {
+                    Id = 3,
+                    Name = "Przygoda w Naturze",
+                    Email = "biuro@przygoda-w-naturze.pl"
+                },
+                new Agency()
+                {
+                    Id = 4,
+                    Name = "Eko-Szlak",
+                    Email = "kontakt@eko-szlak.pl"
+                },
+                new Agency()
+                {
+                    Id = 5,
+                    Name = "Podróże Marzeń",
+                    Email = "hello@podroze-marzen.pl"
+                }
+            );
+        
         modelBuilder.Entity<Travel>()
             .HasData(
                 new Travel()
@@ -26,7 +60,8 @@ public class AppDbContext : DbContext
                     StartPlace = "Kraków", 
                     EndPlace = "Zakopane", 
                     Participants = "Janek, Ania",
-                    TourGuide = "Marek"
+                    TourGuide = "Marek",
+                    AgencyId = 1
                 },
                 new Travel()
                 {
@@ -38,7 +73,8 @@ public class AppDbContext : DbContext
                     StartPlace = "Warszawa", 
                     EndPlace = "Ateny", 
                     Participants = "Katarzyna, Adam", 
-                    TourGuide = "Julia"
+                    TourGuide = "Julia",
+                    AgencyId = 1
                 },
 
                 new Travel()
@@ -50,7 +86,8 @@ public class AppDbContext : DbContext
                     StartPlace = "Gdańsk",
                     EndPlace = "Edynburg",
                     Participants = "Marek, Ola, Piotr",
-                    TourGuide = "Anna"
+                    TourGuide = "Anna",
+                    AgencyId = 2
                 },
                 new Travel()
                 {
@@ -61,26 +98,11 @@ public class AppDbContext : DbContext
                     StartPlace = "Poznań", 
                     EndPlace = "Rzym", 
                     Participants = "Kasia, Michał, Tomasz",
-                    TourGuide = "Ewa"
+                    TourGuide = "Ewa",
+                    AgencyId = 3
                 }
             );
-        modelBuilder.Entity<Organization>()
-            .HasData(
-                new Organization()
-                {
-                    Id = 1,
-                    Name = "Wsei",
-                    Address = "Kraków"
-                },
-                new Organization()
-                {
-                    Id = 2,
-                    Name = "PKP",
-                    Address = "Polska"
-                }
-            );
-
     }
 
-public DbSet<Lab0.Models.Organization> Organization { get; set; } = default!;
+//public DbSet<Lab0.Models.Agency> Agency { get; set; } = default!;
 }

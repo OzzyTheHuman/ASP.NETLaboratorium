@@ -1,5 +1,6 @@
 namespace Lab0.Models;
 
+// Nie używamy już tego pliku, ale zostawiłem. Zamiast tego używamy TravelDbService.cs
 public class TravelMemoryService : ITravelService
 {
 
@@ -51,4 +52,11 @@ public class TravelMemoryService : ITravelService
         }
         return null;
     }
+
+    public List<Agency> GetAgencies()
+    {
+        // Nie zwraca faktycznej listy, ale i tak nie używamy MemoryService, więc to nie ma znaczenia
+        return new List<Agency>();
+    }
+    
 }

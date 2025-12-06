@@ -13,7 +13,7 @@ namespace Lab0.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Organization",
+                name: "Agency",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
@@ -27,7 +27,7 @@ namespace Lab0.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "Organization",
+                table: "Agency",
                 columns: new[] { "Id", "Address", "Name" },
                 values: new object[,]
                 {
@@ -40,7 +40,7 @@ namespace Lab0.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Organization");
+                name: "Agency");
         }
     }
 }

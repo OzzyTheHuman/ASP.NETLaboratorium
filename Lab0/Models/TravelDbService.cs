@@ -49,4 +49,9 @@ public class TravelDbService(AppDbContext context, ILogger<TravelDbService> logg
         var travel = context.Travels.Find(id);
         return travel;
     }
+
+    public List<Agency> GetAgencies()
+    {
+        return context.Agencies.ToList();
+    }
 }

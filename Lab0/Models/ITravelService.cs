@@ -6,6 +6,6 @@ public interface ITravelService
     void AddTravel(Travel travel); 
     bool UpdateTravel(Travel travel);
     bool DeleteTravelById(int id);
-    
     Travel? GetTravelById(int id);
+    List<Agency> GetAgencies();
 }
