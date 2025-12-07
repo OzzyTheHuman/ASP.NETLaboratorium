@@ -48,8 +48,9 @@ public class TravelDbService(AppDbContext context, ILogger<TravelDbService> logg
 
     public Travel? GetTravelById(int id)
     {
-        var travel = context.Travels.Find(id);
-        return travel;
+        return context.Travels
+            .Include(t => t.Agency)
+            .FirstOrDefault(t => t.Id == id);
     }
 
     public List<Agency> GetAgencies()

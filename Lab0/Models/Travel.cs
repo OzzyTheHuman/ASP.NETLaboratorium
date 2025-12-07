@@ -21,22 +21,27 @@ public class Travel
     
     [Required]
     [DataType(DataType.Date)]
+    [Display(Name = "Data zakończenia")]
     public DateOnly EndDate { get; set; }
     
     [Required]
+    [Display(Name = "Miejsce startu")]
     public string StartPlace { get; set; }
     
     [Required]
+    [Display(Name = "Cel wycieczki")]
     public string EndPlace { get; set; }
     
     [Required]
+    [Display(Name = "Uczestnicy wycieczki")]
     public string Participants { get; set; }
     
     [Required]
+    [Display(Name = "Przewodnik wycieczki")]
     public string TourGuide { get; set; }
     
     [Required]
-    [Display(Name = "Biuro podróży")]  //TODO: Sprawdz czy to konieczne
+    [Display(Name = "Biuro podróży")]
     public int AgencyId { get; set; }
     
     [ValidateNever]

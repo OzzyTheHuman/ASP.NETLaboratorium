@@ -23,7 +23,17 @@
                 <tr>
                     <td>@obj.Name</td>
                     <td>@obj.StartDate</td>
-                    <td>@obj.Agency?.Name</td>
+                    <td> @if (obj.Agency != null)
+                         {
+                             <a asp-controller="Agency" asp-action="Details" asp-route-id="@obj.Agency.Id">
+                                 @obj.Agency?.Name
+                             </a>
+                         }
+                         else
+                         {
+                            <span class="text-muted">Brak danych</span>
+                         }
+                    </td>
                     <td>
                         @* asp action jest to samo co nazwa w kontrolerze, bez tego nie zadziała *@
                         <a class="btn btn-info" asp-action="Details" asp-route-id="@obj.Id">Szczegóły</a>
