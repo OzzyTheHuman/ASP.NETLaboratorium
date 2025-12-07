@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace Lab0.Models;
@@ -47,5 +49,8 @@ public class Travel
     [ValidateNever]
     [Display(Name = "Biuro podróży")]
     public Agency Agency { get; set; }
-    
+
+    [NotMapped]
+    [ValidateNever]
+    public List<SelectListItem> AgenciesList { get; set; } 
 }

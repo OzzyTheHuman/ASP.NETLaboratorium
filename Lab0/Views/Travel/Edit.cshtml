@@ -52,7 +52,7 @@
     
     <div class="mb-3">
         <label class="form-label" asp-for="AgencyId">Biuro podróży</label>
-        <select class="form-control" asp-for="AgencyId" asp-items="ViewBag.AgencyId"></select>
+        <select class="form-control" asp-for="AgencyId" asp-items="@Model.AgenciesList"></select>
         <span class="text-bg-danger" asp-validation-for="AgencyId"></span>
     </div>
 

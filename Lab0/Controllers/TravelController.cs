@@ -15,9 +15,9 @@ public class TravelController(ITravelService service) : Controller
     [HttpGet] // wyświetlenie formularza
     public IActionResult Create()
     {
-        var agencies = service.GetAgencies();
-        ViewBag.AgencyId = new SelectList(agencies, "Id", "Name");
-        return View();
+        var model = new Travel();
+        model.AgenciesList = GetAgenciesSelectList();
+        return View(model);
     }
     
     [HttpPost] // odbiór danych i zapisanie do bazy - tutaj będzie przycisk
@@ -25,14 +25,12 @@ public class TravelController(ITravelService service) : Controller
     {
         if (!ModelState.IsValid) // jeżeli są niepoprawne to wracamy do formularza
         {
-            var agencies = service.GetAgencies();
-            ViewBag.AgencyId = new SelectList(agencies, "Id", "Name");
-            
+            model.AgenciesList = GetAgenciesSelectList();
             return View(model);
         }
         // zapisanie obiektu
         service.AddTravel(model);
-        return RedirectToAction("Index"); // jeżeli są poprawne przejdź do listy obiektów
+        return RedirectToAction("Index");
     }
 
     // tutaj obsługujemy exception, to z tąd trafia żądanie z url
@@ -57,8 +55,7 @@ public class TravelController(ITravelService service) : Controller
 
         if (travel is not null)
         {
-            var agencies = service.GetAgencies();
-            ViewBag.AgencyId = new SelectList(agencies, "Id", "Name", travel.AgencyId);
+            travel.AgenciesList = GetAgenciesSelectList();
             return View(travel);
         }
         else
@@ -73,13 +70,11 @@ public class TravelController(ITravelService service) : Controller
     {
         if (!ModelState.IsValid)
         {
-            var agencies = service.GetAgencies();
-            ViewBag.AgencyId = new SelectList(agencies, "Id", "Name", model.AgencyId);
+            model.AgenciesList = GetAgenciesSelectList();
             return View(model);
         }
         // aktualizacja obiektu
         service.UpdateTravel(model);
-        
         return RedirectToAction("Index");
     }
 
@@ -103,5 +98,17 @@ public class TravelController(ITravelService service) : Controller
     {
         service.DeleteTravelById(id);
         return RedirectToAction("Index");
+    }
+
+    private List<SelectListItem> GetAgenciesSelectList()
+    {
+        var agencies = service.GetAgencies();
+        return agencies
+            .Select(a => new SelectListItem()
+            {
+                Value = a.Id.ToString(),
+                Text = a.Name
+            })
+            .ToList();
     }
 }
