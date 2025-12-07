@@ -10,7 +10,7 @@ public class Agency
     public int Id { get; set; }
 
     [Required]
-    [Display(Name = "Nazwa biura podróży")]
+    [Display(Name = "Nazwa biura")]
     public string Name { get; set; }
 
     [Required]

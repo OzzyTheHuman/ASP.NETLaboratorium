@@ -21,7 +21,7 @@ public class AppDbContext : DbContext
                 {
                     Id = 1,
                     Name = "Trzynaście Krain",
-                    Email = "kontakt@trzynastiekain.pl",
+                    Email = "kontakt@trzynasciekrain.pl",
                     Slogan = "Więcej niż podróż – to opowieść."
                 },
                 new Agency()

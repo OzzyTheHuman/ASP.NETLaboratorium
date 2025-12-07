@@ -43,7 +43,7 @@ namespace Lab0.Migrations
                         new
                         {
                             Id = 1,
-                            Email = "kontakt@trzynastiekain.pl",
+                            Email = "kontakt@trzynasciekrain.pl",
                             Name = "Trzynaście Krain",
                             Slogan = "Więcej niż podróż – to opowieść."
                         },
