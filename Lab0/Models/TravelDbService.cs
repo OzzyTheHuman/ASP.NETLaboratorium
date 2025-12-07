@@ -1,6 +1,8 @@
 namespace Lab0.Models;
 
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Linq;
 
 public class TravelDbService(AppDbContext context, ILogger<TravelDbService> logger) : ITravelService
 {
@@ -56,5 +58,20 @@ public class TravelDbService(AppDbContext context, ILogger<TravelDbService> logg
     public List<Agency> GetAgencies()
     {
         return context.Agencies.ToList();
+    }
+
+    public IAsyncEnumerable<Travel> GetTravelsAsync(int page, int size)
+    {
+        return context.Travels
+            .Include(t => t.Agency)
+            .OrderBy(t => t.StartDate)
+            .Skip((page - 1) * size)
+            .Take(size)
+            .AsAsyncEnumerable();
+    }
+
+    public int GetTravelCount()
+    {
+        return context.Travels.Count();
     }
 }

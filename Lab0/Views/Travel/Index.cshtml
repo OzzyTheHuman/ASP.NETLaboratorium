@@ -1,52 +1,93 @@
-@model List<Travel>
+@model Lab0.Models.PagingListAsync<Travel>
 @{
-    ViewBag.Title = "title";
-    Layout = "_Layout";
+    ViewData["Title"] = "Index";
+    //Layout = "_Layout";
+    CancellationToken token = CancellationToken.None;
 }
 
 <h2>Lista wycieczek</h2>
 <a class="btn btn-outline-primary" asp-controller="Travel" asp-action="Create">Dodaj wycieczkę</a>
-@if (Model.Count > 0)
-{
-    <table class="table">
-        <thead> 
-        <th>@Html.DisplayNameFor(model =>model[0].Name)</th>
-        <th>@Html.DisplayNameFor(model =>model[0].StartDate)</th>
-        <th>@Html.DisplayNameFor(model=>model[0].Agency)</th>
-        <th>Akcje</th>
-        @* jak są 3 th to trzeba też mieć 3 td *@
-        </thead>
-        <tbody>
-        @{
-            foreach (var obj in Model)
-            {
-                <tr>
-                    <td>@obj.Name</td>
-                    <td>@obj.StartDate</td>
-                    <td> @if (obj.Agency != null)
-                         {
-                             <a asp-controller="Agency" asp-action="Details" asp-route-id="@obj.Agency.Id">
-                                 @obj.Agency?.Name
-                             </a>
-                         }
-                         else
-                         {
-                            <span class="text-muted">Brak danych</span>
-                         }
-                    </td>
-                    <td>
-                        @* asp action jest to samo co nazwa w kontrolerze, bez tego nie zadziała *@
-                        <a class="btn btn-info" asp-action="Details" asp-route-id="@obj.Id">Szczegóły</a>
-                        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@obj.Id">Edycja</a>
-                        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@obj.Id">Usuń</a>
-                    </td>
-                </tr>
-            }
+
+<table class="table">
+    <thead> 
+    <th>@Html.DisplayNameFor(model => model.Data.GetAsyncEnumerator(token).Current.Name)</th>
+    <th>@Html.DisplayNameFor(model => model.Data.GetAsyncEnumerator(token).Current.StartDate)</th>
+    <th>@Html.DisplayNameFor(model => model.Data.GetAsyncEnumerator(token).Current.Agency)</th>
+    <th>Akcje</th>
+    @* jak są 3 th to trzeba też mieć 3 td *@
+    </thead>
+    <tbody>
+
+    @await foreach (var item in Model.Data)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+            <td>@Html.DisplayFor(modelItem => item.StartDate)</td>
+            <td>
+                @if (item.Agency != null)
+                {
+                    <a asp-controller="Agency" asp-action="Details" asp-route-id="@item.Agency.Id">
+                        @item.Agency.Name
+                    </a>
+                }
+                else
+                {
+                    <span>Brak danych</span>
+                }
+            </td>
+            <td>
+                @* asp action jest to samo co nazwa w kontrolerze, bez tego nie zadziała *@
+                <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@item.Id">Szczegóły</a>
+                <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@item.Id">Edycja</a>
+                <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id">Usuń</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<nav aria-label="Page navigation">
+    <ul class="pagination">
+        @if (Model.IsPrevious)
+        {
+            <li class="page-item">
+                <a class="page-link"
+                   asp-controller="Travel"
+                   asp-action="Index"
+                   asp-route-page="@(Model.Page - 1)"
+                   asp-route-size="@Model.Size">
+                    Poprzednia
+                </a>
+            </li>
         }
-        </tbody>
-    </table>
-}
-else
-{
-    <h3 class="text-danger">Brak kontaków</h3>
-}
+        else
+        {
+            <li class="page-item disabled">
+                <a class="page-link">Poprzednia</a>
+            </li>
+        }
+
+        <li class="page-item disabled">
+            <a class="page-link">Strona @Model.Page z @Model.TotalPages</a>
+        </li>
+
+        @if (Model.IsNext)
+        {
+            <li class="page-item">
+                <a class="page-link"
+                   asp-controller="Travel"
+                   asp-action="Index"
+                   asp-route-page="@(Model.Page + 1)"
+                   asp-route-size="@Model.Size">
+                    Następna
+                </a>
+            </li>
+        }
+        else
+        {
+            <li class="page-item disabled">
+                <a class="page-link">Następna</a>
+            </li>
+        }
+    </ul>
+</nav>

@@ -8,4 +8,7 @@ public interface ITravelService
     bool DeleteTravelById(int id);
     Travel? GetTravelById(int id);
     List<Agency> GetAgencies();
+
+    IAsyncEnumerable<Travel> GetTravelsAsync(int page, int size);
+    int GetTravelCount();
 }

@@ -56,7 +56,16 @@ public class TravelMemoryService : ITravelService
     public List<Agency> GetAgencies()
     {
         // Nie zwraca faktycznej listy, ale i tak nie używamy MemoryService, więc to nie ma znaczenia
-        return new List<Agency>();
+        throw new NotImplementedException();
     }
-    
+
+    public IAsyncEnumerable<Travel> GetTravelsAsync(int page, int size)
+    {
+        throw new NotImplementedException();
+    }
+
+    public int GetTravelCount()
+    {
+        throw new NotImplementedException();
+    }
 }

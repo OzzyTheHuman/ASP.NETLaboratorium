@@ -7,9 +7,18 @@ namespace Lab0.Controllers;
 public class TravelController(ITravelService service) : Controller
 {
     private static int _i = 2;
-    public IActionResult Index()
+
+    public IActionResult Index(int page = 1, int size = 10)
     {
-        return View(service.GetTravels());//jak jest na żółto, to nie ma tego widoku (create new index with layout)
+        int totalItems = service.GetTravelCount();
+        var pagingList = PagingListAsync<Travel>.Create(
+            (p, s) => service.GetTravelsAsync(p, s),
+            totalItems,
+            page,
+            size
+        );
+
+        return View(pagingList); //jak jest na żółto, to nie ma tego widoku (create new index with layout)
     }
 
     [HttpGet] // wyświetlenie formularza
