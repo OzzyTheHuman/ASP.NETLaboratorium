@@ -1,10 +1,23 @@
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+
 namespace Lab0.Models;
 
 public class Agency
-{ 
-    
-    public int Id { get; set; } 
-    public string Name { get; set; } 
+{
+    [HiddenInput]
+    public int Id { get; set; }
+
+    [Required]
+    [Display(Name = "Nazwa biura podróży")]
+    public string Name { get; set; }
+
+    [Required]
+    [Display(Name = "Email do kontaktu")]
     public string Email { get; set; }
+    
+    public string Slogan { get; set; }
+    
     public ICollection<Travel> Travels { get; set; } 
 }

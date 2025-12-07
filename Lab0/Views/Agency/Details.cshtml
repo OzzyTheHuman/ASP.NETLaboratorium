@@ -5,7 +5,7 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Details</h1>
+<h1>@Html.DisplayFor(model => model.Name)</h1>
 
 <div>
     <h4>Agency</h4>
@@ -23,6 +23,12 @@
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Email)
         </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Slogan)
+        </dt>
+        <dt class="col-sm-10">
+            @Html.DisplayFor(model => model.Slogan)
+        </dt>
     </dl>
 </div>
 <div>

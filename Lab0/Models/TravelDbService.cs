@@ -6,7 +6,9 @@ public class TravelDbService(AppDbContext context, ILogger<TravelDbService> logg
 {
     public List<Travel> GetTravels()
     {
-        return context.Travels.ToList();
+        return context.Travels
+            .Include(t => t.Agency)
+            .ToList();
     }
 
     public void AddTravel(Travel travel)

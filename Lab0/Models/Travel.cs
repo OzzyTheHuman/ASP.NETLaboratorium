@@ -16,6 +16,7 @@ public class Travel
     
     [Required]
     [DataType(DataType.Date)]
+    [Display(Name = "Data rozpoczęcia")]
     public DateOnly StartDate { get; set; }
     
     [Required]
@@ -39,6 +40,7 @@ public class Travel
     public int AgencyId { get; set; }
     
     [ValidateNever]
+    [Display(Name = "Biuro podróży")]
     public Agency Agency { get; set; }
     
 }

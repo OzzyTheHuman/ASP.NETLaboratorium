@@ -6,13 +6,13 @@
 
 <h2>Lista wycieczek</h2>
 <a class="btn btn-outline-primary" asp-controller="Travel" asp-action="Create">Dodaj wycieczkę</a>
-<h3>Lista </h3>
 @if (Model.Count > 0)
 {
     <table class="table">
         <thead> 
         <th>@Html.DisplayNameFor(model =>model[0].Name)</th>
         <th>@Html.DisplayNameFor(model =>model[0].StartDate)</th>
+        <th>@Html.DisplayNameFor(model=>model[0].Agency)</th>
         <th>Akcje</th>
         @* jak są 3 th to trzeba też mieć 3 td *@
         </thead>
@@ -23,6 +23,7 @@
                 <tr>
                     <td>@obj.Name</td>
                     <td>@obj.StartDate</td>
+                    <td>@obj.Agency?.Name</td>
                     <td>
                         @* asp action jest to samo co nazwa w kontrolerze, bez tego nie zadziała *@
                         <a class="btn btn-info" asp-action="Details" asp-route-id="@obj.Id">Szczegóły</a>

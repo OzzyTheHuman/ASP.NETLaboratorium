@@ -57,6 +57,8 @@ public class TravelController(ITravelService service) : Controller
 
         if (travel is not null)
         {
+            var agencies = service.GetAgencies();
+            ViewBag.AgencyId = new SelectList(agencies, "Id", "Name", travel.AgencyId);
             return View(travel);
         }
         else
@@ -71,10 +73,13 @@ public class TravelController(ITravelService service) : Controller
     {
         if (!ModelState.IsValid)
         {
+            var agencies = service.GetAgencies();
+            ViewBag.AgencyId = new SelectList(agencies, "Id", "Name", model.AgencyId);
             return View(model);
         }
         // aktualizacja obiektu
         service.UpdateTravel(model);
+        
         return RedirectToAction("Index");
     }
 
