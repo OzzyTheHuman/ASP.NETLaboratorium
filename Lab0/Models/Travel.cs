@@ -15,34 +15,34 @@ public class Travel
     [StringLength(maximumLength: 200, MinimumLength = 3)]
     [Display(Name = "Tytuł wycieczki")]
     public string? Name { get; set; }
-    
-    [Required]
+
+    [Required(ErrorMessage = "Proszę podać datę rozpoczęcia")]
     [DataType(DataType.Date)]
     [Display(Name = "Data rozpoczęcia")]
     public DateOnly StartDate { get; set; }
-    
-    [Required]
+
+    [Required(ErrorMessage = "Proszę podać datę zakończenia")]
     [DataType(DataType.Date)]
     [Display(Name = "Data zakończenia")]
     public DateOnly EndDate { get; set; }
-    
-    [Required]
+
+    [Required(ErrorMessage = "Proszę podać miejsce startu")]
     [Display(Name = "Miejsce startu")]
     public string StartPlace { get; set; }
-    
-    [Required]
+
+    [Required(ErrorMessage = "Proszę podać cel wycieczki")]
     [Display(Name = "Cel wycieczki")]
     public string EndPlace { get; set; }
-    
-    [Required]
+
+    [Required(ErrorMessage = "Proszę podać uczestników wycieczki")]
     [Display(Name = "Uczestnicy wycieczki")]
     public string Participants { get; set; }
-    
-    [Required]
+
+    [Required(ErrorMessage = "Proszę podać przewodnika wycieczki")]
     [Display(Name = "Przewodnik wycieczki")]
     public string TourGuide { get; set; }
-    
-    [Required]
+
+    [Required(ErrorMessage = "Proszę podać biuro podróży")]
     [Display(Name = "Biuro podróży")]
     public int AgencyId { get; set; }
     
