@@ -4,39 +4,27 @@
     ViewData["Title"] = "Edit";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-
-<h1>Edit</h1>
-
-<h4>Agency</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Email" class="control-label"></label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Slogan" class="control-label"></label>
-                <input asp-for="Slogan" class="form-control"/>
-                <span asp-validation-for="Slogan" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+<form asp-action="Edit" method="post">
+    <input asp-for="Id"/>
+    <div class="mb-3">
+        <label class="form-label" asp-for="Name"></label>
+        <input class="form-control" asp-for="Name"/>
+        <span class="text-bg-danger" asp-validation-for="Name"></span>
     </div>
-</div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="Email"></label>
+        <input class="form-control" asp-for="Email"/>
+        <span class="text-bg-danger" asp-validation-for="Email"></span>
+    </div>
 
+    <div class="mb-3">
+        <label class="form-label" asp-for="Slogan"></label>
+        <input class="form-control" asp-for="Slogan"/>
+        <span class="text-bg-danger" asp-validation-for="Slogan"></span>
+    </div>
+
+    <div class="mb-3">
+        <button type="submit">Zapisz</button>
+    </div>
+</form>
