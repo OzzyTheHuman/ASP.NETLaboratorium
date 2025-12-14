@@ -29,21 +29,21 @@ html {
     height: 2px;
     background: linear-gradient(to right, gray, gray);
     bottom: -5px;
-    left: 0;
-    transform: scaleX(0);
-    transform-origin: right;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
     transition: transform 0.2s ease-out;
 }
 
 .nav-item::before {
     top: -5px;
-    transform-origin: left;
 }
 
 .nav-item:hover::after,
 .nav-item:hover::before {
-    transform: scaleX(1);
+    transform: translateX(-50%) scaleX(1);
 }
+
 html {
   position: relative;
   min-height: 100%;
