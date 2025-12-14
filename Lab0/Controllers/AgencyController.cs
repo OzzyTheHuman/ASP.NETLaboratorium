@@ -6,9 +6,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Lab0.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Lab0.Controllers
 {
+    [Authorize]
     public class AgencyController : Controller
     {
         private readonly AppDbContext _context;
@@ -19,12 +21,14 @@ namespace Lab0.Controllers
         }
 
         // GET: Agency
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             return View(await _context.Agencies.ToListAsync());
         }
 
         // GET: Agency/Details/5
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -43,6 +47,7 @@ namespace Lab0.Controllers
         }
 
         // GET: Agency/Create
+        
         public IActionResult Create()
         {
             return View();
@@ -51,6 +56,7 @@ namespace Lab0.Controllers
         // POST: Agency/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Name,Email")] Agency agency)
@@ -65,6 +71,7 @@ namespace Lab0.Controllers
         }
 
         // GET: Agency/Edit/5
+        [Authorize(Roles = "admin")] 
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -83,6 +90,7 @@ namespace Lab0.Controllers
         // POST: Agency/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [Authorize(Roles = "admin")] 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Email")] Agency agency)
@@ -116,6 +124,7 @@ namespace Lab0.Controllers
         }
 
         // GET: Agency/Delete/5
+        [Authorize(Roles = "admin")] 
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -134,6 +143,7 @@ namespace Lab0.Controllers
         }
 
         // POST: Agency/Delete/5
+        [Authorize(Roles = "admin")] 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

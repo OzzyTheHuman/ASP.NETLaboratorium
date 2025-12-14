@@ -1,9 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Lab0.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace Lab0.Models;
 
-public class AppDbContext : DbContext
+public class AppDbContext : IdentityDbContext<IdentityUser>
 {
     public DbSet<Travel> Travels { get; set; }
     public DbSet<Agency> Agencies { get; set; }
@@ -15,6 +17,70 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+        
+        string ADMIN_ID = Guid.NewGuid().ToString();
+        string ROLE_ADMIN_ID = Guid.NewGuid().ToString();
+        
+        modelBuilder.Entity<IdentityRole>().HasData(new IdentityRole
+        {
+            Name = "admin",
+            NormalizedName = "ADMIN",
+            Id = ROLE_ADMIN_ID,
+            ConcurrencyStamp = ROLE_ADMIN_ID
+        });
+        
+        var admin = new IdentityUser
+        {
+            Id = ADMIN_ID,
+            Email = "admin@example.com",
+            EmailConfirmed = true,
+            UserName = "Grzegorz",
+            NormalizedUserName = "GRZEGORZ",
+            NormalizedEmail = "ADMIN@EXAMPLE.COM"
+        };
+        
+        PasswordHasher<IdentityUser> ph = new PasswordHasher<IdentityUser>();
+        admin.PasswordHash = ph.HashPassword(admin, "admin1234");
+        modelBuilder.Entity<IdentityUser>().HasData(admin);
+        
+        modelBuilder.Entity<IdentityUserRole<string>>()
+            .HasData(new IdentityUserRole<string>
+            {
+                RoleId = ROLE_ADMIN_ID,
+                UserId = ADMIN_ID
+            });
+
+        string USER_ID = Guid.NewGuid().ToString();
+        string ROLE_USER_ID = Guid.NewGuid().ToString();
+        
+        modelBuilder.Entity<IdentityRole>().HasData(new IdentityRole
+        {
+            Name = "user",
+            NormalizedName = "USER",
+            Id = ROLE_USER_ID,
+            ConcurrencyStamp = ROLE_USER_ID
+        });
+
+        var user = new IdentityUser
+        {
+            Id = USER_ID,
+            Email = "user@example.com",
+            EmailConfirmed = true,
+            UserName = "Karolina",
+            NormalizedUserName = "KAROLINA",
+            NormalizedEmail = "USER@EXAMPLE.COM"
+        };
+        
+        user.PasswordHash = ph.HashPassword(user, "user1234");
+        modelBuilder.Entity<IdentityUser>().HasData(user);
+        
+        modelBuilder.Entity<IdentityUserRole<string>>().HasData(new IdentityUserRole<string>
+        {
+            RoleId = ROLE_USER_ID,
+            UserId = USER_ID
+        });
+        
         modelBuilder.Entity<Agency>()
             .HasData(
                 new Agency()

@@ -1,13 +1,16 @@
 using Lab0.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Lab0.Controllers;
 
+[Authorize]
 public class TravelController(ITravelService service) : Controller
 {
     private static int _i = 2;
 
+    [AllowAnonymous]
     public IActionResult Index(int page = 1, int size = 10)
     {
         int totalItems = service.GetTravelCount();
@@ -56,7 +59,8 @@ public class TravelController(ITravelService service) : Controller
             return NotFound();
         }
     }
-    
+
+    [Authorize(Roles = "admin")] 
     [HttpGet]
     public IActionResult Edit(int id)
     {
@@ -73,7 +77,7 @@ public class TravelController(ITravelService service) : Controller
         }
     }
 
-    
+    [Authorize(Roles = "admin")] 
     [HttpPost]
     public IActionResult Edit(Travel model)
     {
@@ -87,6 +91,7 @@ public class TravelController(ITravelService service) : Controller
         return RedirectToAction("Index");
     }
 
+    [Authorize(Roles = "admin")]
     [HttpGet]
     public IActionResult Delete(int id)
     {
@@ -101,7 +106,8 @@ public class TravelController(ITravelService service) : Controller
             return NotFound();
         }
     }
-    
+
+    [Authorize(Roles = "admin")] 
     [HttpPost]
     public IActionResult DeleteConfirm(int id)
     {

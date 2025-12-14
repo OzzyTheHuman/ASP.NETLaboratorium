@@ -12,7 +12,7 @@ html {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
-.nav-item {
+.nav-item1 {
     font-size: 1.2rem;
     color: gray;
     position: relative;
@@ -21,8 +21,8 @@ html {
     padding-right: 7px;
 }
 
-.nav-item::after,
-.nav-item::before {
+.nav-item1::after,
+.nav-item1::before {
     content: '';
     position: absolute;
     width: 100%;
@@ -35,18 +35,22 @@ html {
     transition: transform 0.2s ease-out;
 }
 
-.nav-item::before {
+.nav-item1::before {
     top: -5px;
 }
 
-.nav-item:hover::after,
-.nav-item:hover::before {
+.nav-item1:hover::after,
+.nav-item1:hover::before {
     transform: translateX(-50%) scaleX(1);
 }
 
 html {
   position: relative;
   min-height: 100%;
+}
+
+.ml-auto {
+    margin-left: auto;
 }
 
 body {
