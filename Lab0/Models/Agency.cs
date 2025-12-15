@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
@@ -18,6 +19,7 @@ public class Agency
     public string Email { get; set; }
     
     public string Slogan { get; set; }
-    
+
+    [JsonIgnore] 
     public ICollection<Travel> Travels { get; set; } 
 }
