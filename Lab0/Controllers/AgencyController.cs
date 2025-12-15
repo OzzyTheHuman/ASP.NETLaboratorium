@@ -50,7 +50,8 @@ namespace Lab0.Controllers
         
         public IActionResult Create()
         {
-            return View();
+            var model = new Agency();
+            return View(model);
         }
 
         // POST: Agency/Create
@@ -59,17 +60,18 @@ namespace Lab0.Controllers
         
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Email")] Agency agency)
+        public async Task<IActionResult> Create(Agency model)
         {
-            if (ModelState.IsValid)
+            ModelState.Remove("Travels"); 
+            if (!ModelState.IsValid)
             {
-                _context.Add(agency);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                return View(model);
             }
-            return View(agency);
+            _context.Add(model);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
         }
-
+        
         // GET: Agency/Edit/5
         [Authorize(Roles = "admin")] 
         public async Task<IActionResult> Edit(int? id)
@@ -93,13 +95,13 @@ namespace Lab0.Controllers
         [Authorize(Roles = "admin")] 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Email")] Agency agency)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Email,Slogan")] Agency agency)
         {
             if (id != agency.Id)
             {
                 return NotFound();
             }
-
+            ModelState.Remove("Travels");
             if (ModelState.IsValid)
             {
                 try
@@ -118,8 +120,10 @@ namespace Lab0.Controllers
                         throw;
                     }
                 }
+
                 return RedirectToAction(nameof(Index));
             }
+
             return View(agency);
         }
 

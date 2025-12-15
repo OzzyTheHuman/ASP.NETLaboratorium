@@ -17,7 +17,9 @@ public class Agency
     [Required]
     [Display(Name = "Email do kontaktu")]
     public string Email { get; set; }
-    
+
+    [Required]
+    [Display(Name = "Slogan")]
     public string Slogan { get; set; }
 
     [JsonIgnore] 
