@@ -4,7 +4,7 @@
     ViewBag.Title = "title";
     Layout = "_Layout";
 }
-                    @* Co to Model ? Z kąd się wziął atrybut Name?*@
+
 <h2>Czy na pewno usunąć wycieczkę o tytule @Model.Name ?</h2>
 <form asp-action="DeleteConfirm">
     <input asp-for="Id"/>

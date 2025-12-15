@@ -6,6 +6,7 @@
 }
 
 <h2>Dodaj podróż</h2>
+<hr/>
 <form asp-action="Create" method="post"> 
     <div class="mb-3">
         <label class="form-label" asp-for="Name"></label>
@@ -54,8 +55,7 @@
         <select class="form-control" asp-for="AgencyId" asp-items="@Model.AgenciesList"></select>
         <span class="text-bg-danger" asp-validation-for="AgencyId"></span>
     </div>
-
-
+    <hr/>
     <div class="mb-3">
         <button type="submit">Zapisz</button>
     </div>
