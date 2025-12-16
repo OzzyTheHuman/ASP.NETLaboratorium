@@ -47,6 +47,7 @@ public class TravelController(ITravelService service) : Controller
 
     // tutaj obsługujemy exception, to z tąd trafia żądanie z url
     [HttpGet]
+    [AllowAnonymous]
     public IActionResult Details(int id)
     {
         var travel = service.GetTravelById(id);
