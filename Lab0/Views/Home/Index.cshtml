@@ -3,6 +3,43 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Witaj w kreatorze wycieczek!</h1>
+    
+</div>
+<div>
+    <div class="container" style="font-family: var(--bs-body-font-family), Arial; line-height: 1.6; margin: 20px;">
+        <hr/>
+        <p class="info" style="font-size: 18px; ">
+            Możesz przeglądać wycieczki oraz biura podróży. Jeżeli chcesz dodać nową wycieczkę lub biuro, musisz się
+            zalogować.
+        </p>
+        <p class="info" style="font-size: 18px; margin-top: 20px;">
+            Moduł WebApi wyszukujący wycieczkę na podstawie miejsca startu:
+            <a href="/api/travel?startplace=Warszawa" target="_blank" style="color: blue; text-decoration: underline;">
+                Sprawdź wycieczki z Warszawy (API)
+            </a>
+        </p>
+        <p class="info" style="font-size: 18px; margin-top: 20px;">
+            Formularz dodawania wycieczek korzysta z API:
+            <a href="/api/agencies" target="_blank" style="color: blue; text-decoration: underline;">
+                Sprawdź listę biur podróży (API)
+            </a>
+        </p>
+
+        <div class="user-credentials"
+             style="border: 1px solid #ccc; padding: 10px; border-radius: 5px; background-color: white; margin-top: 40px;">
+            <h3 style="margin: 0; color: #212529;">USER (dodawanie wycieczek / biur)</h3>
+            <p style="margin: 5px 0;">Imie użytkownika: <b>Karolina</b></p>
+            <p style="margin: 5px 0;">Email: <b>user@example.com</b></p>
+            <p style="margin: 5px 0;">Hasło: <b>user1234</b></p>
+        </div>
+
+        <div class="admin-credentials"
+             style="border: 1px solid #ccc; padding: 10px; border-radius: 5px; background-color: white; margin-top: 10px;">
+            <h3 style="margin: 0; color: #212529;">ADMIN (dodawanie / usuwanie / edycja)</h3>
+            <p style="margin: 5px 0;">Imie użytkownika: <b>Grzegorz</b></p>
+            <p style="margin: 5px 0;">Email: <b>admin@example.com</b></p>
+            <p style="margin: 5px 0;">Hasło: <b>admin1234</b></p>
+        </div>
+    </div>
 </div>

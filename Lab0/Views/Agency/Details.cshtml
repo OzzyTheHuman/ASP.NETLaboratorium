@@ -1,0 +1,37 @@
+@model Lab0.Models.Agency
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>@Html.DisplayFor(model => model.Name)</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Slogan)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Slogan)
+        </dd>
+    </dl>
+</div>
+<!--
+<div>
+<a class="btn btn-info" asp-controller="Agency" asp-action="Index">Powrót do biur</a>
+<a class="btn btn-info" asp-controller="Travel" asp-action="Index">Powrót do podróży</a>
+</div>

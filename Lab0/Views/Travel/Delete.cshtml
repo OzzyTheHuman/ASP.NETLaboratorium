@@ -1,0 +1,13 @@
+@model Travel
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>Czy na pewno usunąć wycieczkę o tytule @Model.Name ?</h2>
+<form asp-action="DeleteConfirm">
+    <input asp-for="Id"/>
+    <button class = "btn btn-danger">Usuń</button>
+</form>
+

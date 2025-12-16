@@ -1,0 +1,71 @@
+@model Travel
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h1>@Html.DisplayFor(model => model.Name)</h1>
+
+<div>
+    <hr/>
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.StartDate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.StartDate)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.EndDate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.EndDate)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.StartPlace)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.StartPlace)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.EndPlace)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.EndPlace)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Participants)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Participants)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.TourGuide)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.TourGuide)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Agency)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.Agency != null)
+            {
+                <a asp-controller="Agency" asp-action="Details" asp-route-id="@Model.Agency.Id">
+                    @Model.Agency.Name
+                </a>
+            }
+            else
+            {
+                <span>Brak danych</span>
+            }
+        </dd>
+    </dl>
+</div>
