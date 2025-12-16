@@ -28,7 +28,7 @@ public class TravelController(ITravelService service) : Controller
     public IActionResult Create()
     {
         var model = new Travel();
-        model.AgenciesList = GetAgenciesSelectList();
+        //model.AgenciesList = GetAgenciesSelectList();
         return View(model);
     }
     

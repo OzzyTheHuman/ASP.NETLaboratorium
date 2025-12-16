@@ -51,8 +51,10 @@
     </div>
 
     <div class="mb-3">
-        <label class="form-label" asp-for="AgencyId" >Biuro podróży</label>
-        <select class="form-control" asp-for="AgencyId" asp-items="@Model.AgenciesList"></select>
+        <label class="form-label" asp-for="AgencyId" >Biuro podróży (lista pobrana po API)</label>
+        <select class="form-control" asp-for="AgencyId" id="agencySelect">
+            <option value="">-- Pobieranie biur z API... --</option>
+        </select>
         <span class="text-bg-danger" asp-validation-for="AgencyId"></span>
     </div>
     <hr/>
@@ -60,3 +62,33 @@
         <button type="submit">Zapisz</button>
     </div>
 </form>
+
+@section Scripts
+{
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const selectElement = document.getElementById("agencySelect");
+            fetch('/api/agencies')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Błąd sieci")
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    selectElement.innerHTML = '<option value="">-- Wybierz biuro --</option>';
+                    data.forEach(agency => {
+                        const option = document.createElement("option");
+                        option.value = agency.id;
+                        option.text = agency.name;
+                        selectElement.appendChild(option);
+                    });
+                })
+                .catch(error => {
+                    console.error('Błąd pobierania biur:', error);
+                    selectElement.innerHTML = '<option value="">Błąd ładowania listy!</option>';
+                });
+        });
+    </script>
+}
